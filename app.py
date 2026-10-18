@@ -435,8 +435,10 @@ def edit_internship(internship_id):
     )
 
 
+with app.app_context():
+    db.create_all()
+    seed_internships()
+
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
-        seed_internships()
     app.run(host="0.0.0.0", port=5000, debug=True)
+
