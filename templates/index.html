@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Internship cards animation */
+        .internship-card {
+            transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .internship-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Buttons animation */
+        button,
+        .btn {
+            transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        button:hover,
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1,
+        .hero-section {
+            animation: fadeInUp 0.7s ease both;
+        }
+
+        /* Reduced motion accessibility */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternHub | Find Your Internship</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 2px 10px #0000000a;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #5b4bdb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px;
+            background: linear-gradient(135deg, #e9e7ff, #f7f5ff);
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #5b4bdb;
+        }
+
+        .hero p {
+            color: #606779;
+            font-size: 17px;
+            margin-bottom: 28px;
+        }
+
+        .search {
+            display: flex;
+            max-width: 650px;
+            margin: auto;
+            gap: 10px;
+        }
+
+        .search input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .search button,
+        .apply {
+            background: #5b4bdb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 20px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading p {
+            margin-top: 8px;
+            color: #707789;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e8eaf0;
+            border-radius: 14px;
+            padding: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px #252b4510;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eeecff;
+            color: #5142c6;
+            padding: 7px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .card h3 {
+            margin-bottom: 9px;
+        }
+
+        .company {
+            color: #72798b;
+            margin-bottom: 18px;
+        }
+
+        .details {
+            color: #606779;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            color: #72798b;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 520px) {
+            nav {
+                padding: 18px;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 13px;
+            }
+
+            .search {
+                flex-direction: column;
+            }
+        }
+
+        .card .apply {
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .card form {
+            margin-top: 4px;
+        }
+
+        .card form button {
+            display: inline-block;
+            width: auto;
+            padding: 12px 16px;
+            background: #ffffff;
+            color: #5b4bdb;
+            border: 1px solid #5b4bdb;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .card form button:hover {
+            background: #eeecff;
+        }
+    </style>
+
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        button.clicked,
+        .btn.clicked {
+            transform: scale(0.96);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">InternHub.</div>
+
+        <div>
+            <a href="/">Home</a>
+
+            {% if user_name %}
+            <span>Hi, {{ user_name }}</span>
+            <a href="/bookmarks">Bookmarks</a>
+            <a href="/applications">My Applications</a>
+            <a href="/logout">Logout</a>
+            {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+
+    <section class="hero">
+        <h1>Find Your <span>Dream Internship</span></h1>
+        <p>Discover opportunities, build skills and start your career.</p>
+
+        <form class="search" method="GET" action="/">
+            <input type="text" name="q" placeholder="Search role, company or skill..."
+                value="{{ request.args.get('q', '') }}">
+            <button type="submit">Search Internships</button>
+        </form>
+    </section>
+
+    <main class="container">
+        <div class="section-heading">
+            <h2>Latest Internships</h2>
+            <p>Explore opportunities to begin your professional journey.</p>
+        </div>
+
+        <div class="cards">
+            {% for internship in internships %}
+            <article class="card">
+                <span class="tag">
+                    {{ internship.category or "Internship" }}
+                </span>
+
+                <h3>{{ internship.title }}</h3>
+                <p class="company">{{ internship.company }}</p>
+
+                <div class="details">
+                    <div>📍 {{ internship.location or "Location not specified" }}</div>
+                    <div>💼 {{ internship.work_mode or "Not specified" }}</div>
+                    <div>💰 {{ internship.stipend or "Not specified" }}</div>
+                    <div>⏳ {{ internship.duration or "Not specified" }}</div>
+                </div>
+
+
+                <form method="POST" action="{{ url_for('apply_internship', internship_id=internship.id) }}">
+                    <button type="submit" class="apply">
+                        Apply Now →
+                    </button>
+                </form>
+
+
+                <form method="POST" action="{{ url_for('bookmark_internship', internship_id=internship.id) }}">
+                    <button type="submit">Save / Remove Bookmark</button>
+                </form>
+
+
+            </article>
+            {% else %}
+            <p>No internships found. Please try another search.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>
+        © 2026 InternHub. Built to help students discover opportunities.
+    </footer>
+
+    <script>
+        // 1. Reveal elements when scrolling
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        // Internship cards ko animate karein
+        document.querySelectorAll(
+            ".internship-card, .internship-card-container"
+        ).forEach((card) => {
+            card.classList.add("reveal");
+            observer.observe(card);
+        });
+
+        // 2. Button click animation
+        document.querySelectorAll("button, .btn").forEach((button) => {
+            button.addEventListener("click", () => {
+                button.classList.add("clicked");
+
+                setTimeout(() => {
+                    button.classList.remove("clicked");
+                }, 180);
+            });
+        });
+
+        // 3. Welcome message in browser console
+        console.log("Welcome to InternHub!");
+    </script>
+</body>
+
+</body>
+
+</html>

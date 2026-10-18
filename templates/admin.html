@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | InternHub</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f5fb;
+            color: #20263a;
+        }
+
+        header {
+            background: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header strong {
+            font-size: 24px;
+            color: #604de0;
+        }
+
+        a {
+            color: #604de0;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .table-box {
+            overflow-x: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid #e5e7ef;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #eceef4;
+        }
+
+        th {
+            background: #f6f4ff;
+            color: #5140bd;
+        }
+
+        
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fff0c2;
+    color: #805b00;
+}
+
+.status-shortlisted {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+        .empty {
+            padding: 25px;
+            color: #697386;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <strong>InternHub Admin</strong>
+        <div>
+            <a href="/">View Website</a> |
+            <a href="/logout">Logout</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Applications Dashboard</h1>
+        <p><a href="/admin/internships">Manage Internships</a></p>
+        <p>
+    <a href="/admin/internship/add">+ Add New Internship</a>
+</p>
+        <p>Review all submitted internship applications.</p>
+
+        <div class="table-box">
+            {% if applications %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Email</th>
+                            <th>Internship</th>
+                            <th>Company</th>
+                            <th>Applied On</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for application in applications %}
+                            <tr>
+                                <td>{{ application.user.name }}</td>
+                                <td>{{ application.user.email }}</td>
+                                <td>{{ application.internship.title }}</td>
+                                <td>{{ application.internship.company }}</td>
+                                <td>
+                                    {{ application.applied_at.strftime("%d %b %Y")
+                                       if application.applied_at else "N/A" }}
+                                </td>
+                                
+<td>
+ 
+<span class="status
+    {% if application.status == 'Pending' %}status-pending
+    {% elif application.status == 'Shortlisted' %}status-shortlisted
+    {% elif application.status == 'Rejected' %}status-rejected
+    {% endif %}">
+    {{ application.status }}
+</span>
+
+
+<td>
+    <form method="POST"
+          action="{{ url_for('update_application_status',
+                             application_id=application.id) }}">
+
+        <select name="status" required>
+            <option value="Pending"
+                {% if application.status == "Pending" %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="Shortlisted"
+                {% if application.status == "Shortlisted" %}selected{% endif %}>
+                Shortlisted
+            </option>
+
+            <option value="Rejected"
+                {% if application.status == "Rejected" %}selected{% endif %}>
+                Rejected
+            </option>
+        </select>
+
+        <button type="submit">Update</button>
+    </form>
+</td>
+
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty">
+                    No applications have been submitted yet.
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

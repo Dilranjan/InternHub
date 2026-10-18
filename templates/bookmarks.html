@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookmarks | InternHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fc;
+            color: #192238;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px #00000008;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #604de0;
+        }
+
+        nav a {
+            color: #252b3a;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #70798c;
+            margin-bottom: 28px;
+        }
+
+        .internship-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border: 1px solid #e7e9f1;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px #20264a08;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        .company {
+            color: #70798c;
+        }
+
+        .details {
+            line-height: 1.9;
+            color: #555f73;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 11px 16px;
+            background: white;
+            color: #604de0;
+            border: 1px solid #604de0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f0edff;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            color: #70798c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            background: white;
+            color: #70798c;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">InternHub.</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/bookmarks">Bookmarks</a>
+            <a href="/applications">My Applications</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>My Saved Internships</h1>
+        <p class="subtitle">
+            Your favourite opportunities, all in one place.
+        </p>
+
+        <div class="internship-list">
+            {% for internship in internships %}
+                <div class="card">
+                    <h2>{{ internship.title }}</h2>
+                    <p class="company">{{ internship.company }}</p>
+
+                    <div class="details">
+                        <div>📍 {{ internship.location or "Not specified" }}</div>
+                        <div>💼 {{ internship.work_mode or "Not specified" }}</div>
+                        <div>💰 {{ internship.stipend or "Not specified" }}</div>
+                        <div>⏳ {{ internship.duration or "Not specified" }}</div>
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('bookmark_internship', internship_id=internship.id) }}">
+                        <button type="submit">Remove Bookmark</button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="empty">
+                    No saved internships yet. Visit Home and save an internship!
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>
+        © 2026 InternHub. Built to help students discover opportunities.
+    </footer>
+</body>
+</html>
