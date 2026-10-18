@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Internship - InternHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            padding: 25px;
+        }
+        form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #263b80;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <form method="POST">
+        <h1>Edit Internship</h1>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <label>Title *</label>
+        <input name="title" value="{{ internship.title }}" required>
+
+        <label>Company *</label>
+        <input name="company" value="{{ internship.company }}" required>
+
+        <label>Category</label>
+        <input name="category" value="{{ internship.category or '' }}">
+
+        <label>Location</label>
+        <input name="location" value="{{ internship.location or '' }}">
+
+        <label>Work Mode</label>
+        <input name="work_mode" value="{{ internship.work_mode or '' }}">
+
+        <label>Stipend</label>
+        <input name="stipend" value="{{ internship.stipend or '' }}">
+
+        <label>Duration</label>
+        <input name="duration" value="{{ internship.duration or '' }}">
+
+        <label>Skills</label>
+        <input name="skills" value="{{ internship.skills or '' }}">
+
+        <label>Description</label>
+        <textarea name="description" rows="5">{{ internship.description or '' }}</textarea>
+
+        <label>Apply URL</label>
+        <input name="apply_url" value="{{ internship.apply_url or '' }}">
+
+        <button type="submit">Save Changes</button>
+        <p><a href="{{ url_for('admin_internships') }}">Cancel</a></p>
+    </form>
+</body>
+</html>

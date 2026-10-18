@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | InternHub</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fc;
+            color: #192238;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: #604de0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            border: 1px solid #e5e7ef;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff1c2;
+            color: #815b00;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .muted { color: #70798c; }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <strong>InternHub.</strong>
+        <div>
+            <a href="/">Home</a>
+            <a href="/bookmarks">Bookmarks</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>My Applications</h1>
+        <p class="muted">Track the internships you have applied for.</p>
+
+        {% for application in applications %}
+            <div class="card">
+                <h2>{{ application.internship.title }}</h2>
+                <p class="muted">{{ application.internship.company }}</p>
+
+                <p>
+                    Applied on:
+                    {{ application.applied_at.strftime("%d %b %Y") if application.applied_at else "N/A" }}
+                </p>
+
+                <span class="status">{{ application.status }}</span>
+            </div>
+        {% else %}
+            <div class="card">
+                You haven't applied for any internships yet.
+            </div>
+        {% endfor %}
+    </main>
+</body>
+</html>
