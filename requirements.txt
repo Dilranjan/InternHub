@@ -1,0 +1,5 @@
+Flask
+Flask-SQLAlchemy
+PyMySQL
+python-dotenvgunicorn
+psycopg2-binary
